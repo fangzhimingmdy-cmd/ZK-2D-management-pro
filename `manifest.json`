@@ -1,0 +1,14 @@
+```json
+{
+  "name": "ZK 2D Management Pro",
+  "short_name": "2D Management Pro",
+  "description": "Business Management App",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F7FC",
+  "theme_color": "#06245C",
+  "lang": "my"
+}
+```
