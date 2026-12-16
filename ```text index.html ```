@@ -1,6 +1,10 @@
 ```html
 <!DOCTYPE html>
 <html lang="my">
+```html
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+```
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,7 +16,20 @@
 * {
   box-sizing: border-box;
 }
+```html
+<script src="database.js"></script>
+<script src="app.js"></script>
 
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("Offline mode ready"))
+      .catch(error => console.error("SW error:", error));
+  });
+}
+</script>
+```
 body {
   margin: 0;
   font-family: Arial, sans-serif;
