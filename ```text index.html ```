@@ -1,0 +1,536 @@
+```html
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06245C">
+
+<title>Management Pro</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f5fa;
+  color: #18243a;
+}
+
+header {
+  background: #06245C;
+  color: white;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: #FFD43B;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.status {
+  font-size: 12px;
+  color: #65efaa;
+}
+
+main {
+  padding: 15px;
+  padding-bottom: 85px;
+}
+
+.date {
+  background: white;
+  padding: 17px;
+  border-radius: 14px;
+  margin-bottom: 15px;
+}
+
+.date h2 {
+  color: #0754C7;
+  margin: 8px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.card {
+  padding: 17px;
+  border-radius: 15px;
+  color: white;
+  min-height: 105px;
+}
+
+.card h3 {
+  margin: 0 0 15px;
+  font-size: 14px;
+}
+
+.card strong {
+  font-size: 20px;
+}
+
+.blue { background: #1766cf; }
+.green { background: #159b70; }
+.orange { background: #ed9630; }
+.red { background: #df5353; }
+
+.section-title {
+  margin: 22px 0 12px;
+  font-size: 18px;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.menu button {
+  border: none;
+  background: white;
+  border-radius: 13px;
+  padding: 17px 8px;
+  font-size: 15px;
+  color: #06245C;
+  font-weight: bold;
+  box-shadow: 0 2px 8px #0000000c;
+}
+
+.menu button:active {
+  background: #e6efff;
+}
+
+.panel {
+  background: white;
+  border-radius: 14px;
+  padding: 15px;
+  margin-top: 15px;
+}
+
+button {
+  cursor: pointer;
+}
+
+.add-btn {
+  background: #06245C;
+  color: white;
+  border: none;
+  padding: 13px 18px;
+  border-radius: 9px;
+  font-weight: bold;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  margin: 7px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+td, th {
+  padding: 12px 5px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+
+th {
+  color: #0754C7;
+}
+
+.bottom {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: #06245C;
+  display: flex;
+  justify-content: space-around;
+  padding: 13px 5px;
+}
+
+.bottom button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 12px;
+}
+
+.hidden {
+  display: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <div class="logo">ZK 2D Management Pro</div>
+    <small>Your Management System</small>
+  </div>
+  <div class="status">● Offline Ready</div>
+</header>
+
+<main>
+
+<section id="home">
+
+<div class="date">
+  <small>ယနေ့ စာရင်း</small>
+  <h2 id="today"></h2>
+  <strong>Management Dashboard</strong>
+</div>
+
+<div class="grid">
+
+<div class="card blue">
+  <h3>👥 Agents</h3>
+  <strong id="agents">0</strong>
+</div>
+
+<div class="card green">
+  <h3>👤 Customers</h3>
+  <strong id="customers">0</strong>
+</div>
+
+<div class="card orange">
+  <h3>💰 ဝင်ငွေ</h3>
+  <strong id="income">0</strong>
+</div>
+
+<div class="card red">
+  <h3>💸 ထွက်ငွေ</h3>
+  <strong id="expense">0</strong>
+</div>
+
+</div>
+
+<h3 class="section-title">Quick Menu</h3>
+
+<div class="menu">
+  <button onclick="showPage('ledger')">📒 Ledger</button>
+  <button onclick="showPage('agents')">👥 Agents</button>
+  <button onclick="showPage('customers')">👤 Customers</button>
+  <button onclick="showPage('scan')">📷 Photo Scan</button>
+  <button onclick="showPage('reports')">📊 Reports</button>
+  <button onclick="exportCSV()">📗 Excel Export</button>
+  <button onclick="shareReport()">📤 Share</button>
+</div>
+
+</section>
+
+<section id="ledger" class="hidden">
+
+<h2>📒 Ledger</h2>
+
+<div class="panel">
+
+<h3>စာရင်းအသစ်ထည့်ရန်</h3>
+
+<input id="person" placeholder="အမည်">
+
+<select id="session">
+<option value="Morning">မနက်စာရင်း</option>
+<option value="Evening">ညစာရင်း</option>
+</select>
+
+<select id="type">
+<option value="Income">ဝင်ငွေ</option>
+<option value="Expense">ထွက်ငွေ</option>
+</select>
+
+<input id="amount" type="number" placeholder="Amount">
+
+<input id="note" placeholder="မှတ်ချက်">
+
+<button class="add-btn" onclick="addRecord()">
+Save Record
+</button>
+
+</div>
+
+<div class="panel">
+<h3>စာရင်းမှတ်တမ်း</h3>
+
+<div style="overflow-x:auto">
+<table>
+<thead>
+<tr>
+<th>အမည်</th>
+<th>အချိန်</th>
+<th>အမျိုးအစား</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody id="records"></tbody>
+</table>
+</div>
+</div>
+
+</section>
+
+<section id="agents" class="hidden">
+<h2>👥 Agent Management</h2>
+<div class="panel">
+<input id="agentName" placeholder="Agent Name">
+<button class="add-btn" onclick="addPerson('agent')">
+Add Agent
+</button>
+<div id="agentList"></div>
+</div>
+</section>
+
+<section id="customers" class="hidden">
+<h2>👤 Customer Management</h2>
+<div class="panel">
+<input id="customerName" placeholder="Customer Name">
+<button class="add-btn" onclick="addPerson('customer')">
+Add Customer
+</button>
+<div id="customerList"></div>
+</div>
+</section>
+
+<section id="scan" class="hidden">
+<h2>📷 Photo Scan</h2>
+<div class="panel">
+<input type="file" accept="image/*" capture="environment" id="photo">
+<p>ဓာတ်ပုံရွေးချယ်နိုင်ပါတယ်။ OCR စနစ်ကို နောက်အဆင့်မှာ ချိတ်ဆက်မယ်။</p>
+<img id="preview" style="width:100%;border-radius:10px">
+</div>
+</section>
+
+<section id="reports" class="hidden">
+<h2>📊 Reports</h2>
+<div class="panel">
+<h3>စာရင်းအကျဉ်းချုပ်</h3>
+<p>ဝင်ငွေ: <b id="reportIncome">0</b></p>
+<p>ထွက်ငွေ: <b id="reportExpense">0</b></p>
+<p>လက်ကျန်: <b id="balance">0</b></p>
+<button class="add-btn" onclick="exportCSV()">
+Export CSV
+</button>
+</div>
+</section>
+
+</main>
+
+<nav class="bottom">
+<button onclick="showPage('home')">🏠<br>Home</button>
+<button onclick="showPage('ledger')">📒<br>Ledger</button>
+<button onclick="showPage('agents')">👥<br>Agent</button>
+<button onclick="showPage('reports')">📊<br>Report</button>
+</nav>
+
+<script>
+
+let data = JSON.parse(
+  localStorage.getItem('mp_records') || '[]'
+);
+
+let agents = JSON.parse(
+  localStorage.getItem('mp_agents') || '[]'
+);
+
+let customers = JSON.parse(
+  localStorage.getItem('mp_customers') || '[]'
+);
+
+document.getElementById('today').textContent =
+new Date().toLocaleDateString();
+
+function save() {
+  localStorage.setItem('mp_records',JSON.stringify(data));
+  localStorage.setItem('mp_agents',JSON.stringify(agents));
+  localStorage.setItem('mp_customers',JSON.stringify(customers));
+}
+
+function showPage(page) {
+  document.querySelectorAll('main section').forEach(
+    s => s.classList.add('hidden')
+  );
+
+  document.getElementById(page).classList.remove('hidden');
+  update();
+}
+
+function addRecord() {
+
+  let person = document.getElementById('person').value;
+  let amount = Number(document.getElementById('amount').value);
+
+  if(!person || amount <= 0) {
+    alert('အမည်နှင့် Amount ဖြည့်ပါ');
+    return;
+  }
+
+  data.push({
+    person,
+    session: document.getElementById('session').value,
+    type: document.getElementById('type').value,
+    amount,
+    note: document.getElementById('note').value,
+    date: new Date().toISOString()
+  });
+
+  save();
+
+  document.getElementById('person').value = '';
+  document.getElementById('amount').value = '';
+  document.getElementById('note').value = '';
+
+  update();
+
+  alert('စာရင်းသိမ်းပြီးပါပြီ');
+}
+
+function addPerson(type) {
+
+  let input = document.getElementById(
+    type === 'agent' ? 'agentName' : 'customerName'
+  );
+
+  if(!input.value.trim()) return;
+
+  if(type === 'agent') agents.push(input.value);
+  else customers.push(input.value);
+
+  input.value = '';
+
+  save();
+  update();
+}
+
+function update() {
+
+  let income = 0;
+  let expense = 0;
+
+  data.forEach(r => {
+    if(r.type === 'Income') income += r.amount;
+    else expense += r.amount;
+  });
+
+  document.getElementById('income').textContent =
+  income.toLocaleString();
+
+  document.getElementById('expense').textContent =
+  expense.toLocaleString();
+
+  document.getElementById('agents').textContent = agents.length;
+  document.getElementById('customers').textContent = customers.length;
+
+  document.getElementById('reportIncome').textContent =
+  income.toLocaleString();
+
+  document.getElementById('reportExpense').textContent =
+  expense.toLocaleString();
+
+  document.getElementById('balance').textContent =
+  (income-expense).toLocaleString();
+
+  document.getElementById('records').innerHTML =
+  data.map(r => `
+    <tr>
+      <td>${escapeHTML(r.person)}</td>
+      <td>${r.session}</td>
+      <td>${r.type}</td>
+      <td>${r.amount.toLocaleString()}</td>
+    </tr>
+  `).join('');
+
+  document.getElementById('agentList').innerHTML =
+  agents.map(escapeHTML).map(n => `<p>👤 ${n}</p>`).join('');
+
+  document.getElementById('customerList').innerHTML =
+  customers.map(escapeHTML).map(n => `<p>👤 ${n}</p>`).join('');
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  })[c]);
+}
+
+function exportCSV() {
+
+  let rows = [
+    ['Name','Session','Type','Amount','Note','Date'],
+    ...data.map(r => [
+      r.person,r.session,r.type,r.amount,r.note,r.date
+    ])
+  ];
+
+  let csv = '\uFEFF' + rows.map(
+    row => row.map(v =>
+      '"' + String(v).replace(/"/g,'""') + '"'
+    ).join(',')
+  ).join('\n');
+
+  let blob = new Blob([csv],{
+    type:'text/csv;charset=utf-8'
+  });
+
+  let a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'ManagementPro.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function shareReport() {
+
+  let text =
+  'Management Pro Report\n' +
+  'Records: ' + data.length + '\n' +
+  'Agents: ' + agents.length + '\n' +
+  'Customers: ' + customers.length;
+
+  if(navigator.share) {
+    navigator.share({title:'Management Pro',text});
+  } else {
+    alert('Share မရပါ။ Browser အသစ်ဖြင့် စမ်းပါ။');
+  }
+}
+
+document.getElementById('photo').addEventListener(
+  'change',function(e) {
+
+    let file = e.target.files[0];
+
+    if(file) {
+      document.getElementById('preview').src =
+      URL.createObjectURL(file);
+    }
+  }
+);
+
+update();
+
+</script>
+
+</body>
+</html>
+```
