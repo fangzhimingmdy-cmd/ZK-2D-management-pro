@@ -1,0 +1,168 @@
+```css
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f5fa;
+  color: #18243a;
+}
+
+header {
+  background: #06245C;
+  color: white;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: #FFD43B;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.status {
+  font-size: 12px;
+  color: #65efaa;
+}
+
+main {
+  padding: 15px;
+  padding-bottom: 85px;
+}
+
+.date {
+  background: white;
+  padding: 17px;
+  border-radius: 14px;
+  margin-bottom: 15px;
+}
+
+.date h2 {
+  color: #0754C7;
+  margin: 8px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.card {
+  padding: 17px;
+  border-radius: 15px;
+  color: white;
+  min-height: 105px;
+}
+
+.card h3 {
+  margin: 0 0 15px;
+  font-size: 14px;
+}
+
+.card strong {
+  font-size: 20px;
+}
+
+.blue { background: #1766cf; }
+.green { background: #159b70; }
+.orange { background: #ed9630; }
+.red { background: #df5353; }
+
+.section-title {
+  margin: 22px 0 12px;
+  font-size: 18px;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.menu button {
+  border: none;
+  background: white;
+  border-radius: 13px;
+  padding: 17px 8px;
+  font-size: 15px;
+  color: #06245C;
+  font-weight: bold;
+  box-shadow: 0 2px 8px #0000000c;
+}
+
+.menu button:active {
+  background: #e6efff;
+}
+
+.panel {
+  background: white;
+  border-radius: 14px;
+  padding: 15px;
+  margin-top: 15px;
+}
+
+button {
+  cursor: pointer;
+}
+
+.add-btn {
+  background: #06245C;
+  color: white;
+  border: none;
+  padding: 13px 18px;
+  border-radius: 9px;
+  font-weight: bold;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  margin: 7px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+td, th {
+  padding: 12px 5px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+
+th {
+  color: #0754C7;
+}
+
+.bottom {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: #06245C;
+  display: flex;
+  justify-content: space-around;
+  padding: 13px 5px;
+}
+
+.bottom button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 12px;
+}
+
+.hidden {
+  display: none;
+}
+```
